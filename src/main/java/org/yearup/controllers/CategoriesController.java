@@ -27,27 +27,26 @@ public class CategoriesController
     }
 
 
-    @GetMapping //maps an incoming HTTP GET request
+    @GetMapping // maps an incoming HTTP GET request to this method
     public ResponseEntity<List<Category>> getAll()
     {
-        return ResponseEntity.status(200).body(categoryService.getAllCategories());
+        return ResponseEntity.status(200).body(this.categoryService.getAllCategories());
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Category> getById(@PathVariable int id)
     {
-        return categoryService.getById(id)
-                .map(category -> ResponseEntity.status(200).body(category))
+        return this.categoryService.getById(id)
+                .map(category -> ResponseEntity.status(200).body(category)) // Optional<T> wraps HTTP status response in body or skips to empty 404 if null, explicitly
                 .orElse(ResponseEntity.notFound().build());
     }
 
     // the url to return all products in category 1 would look like this
     // https://localhost:8080/categories/1/products
-    @GetMapping("{categoryId}/products")
-    public List<Product> getProductsById(@PathVariable int categoryId)
+    @GetMapping("/{categoryId}/products")
+    public ResponseEntity<List<Product>> getProductsById(@PathVariable int categoryId)
     {
-        // get a list of product by categoryId
-        return null;
+        return ResponseEntity.status(200).body(this.productService.listByCategoryId(categoryId));
     }
 
     // add annotation to call this method for a POST action
