@@ -49,23 +49,24 @@ public class CategoriesController
     }
 
     @PostMapping
-    @PreAuthorize("hasRole('ADMIN')") // only allows administrators to insert, update, or delete category; checks before method runs / role based access control
+    @PreAuthorize("hasRole('ADMIN')") // only allows administrators to add new category; checks before method runs / role based access control
     public ResponseEntity<Category> addCategory(@RequestBody Category category) // what data is request carrying
     {
-       return ResponseEntity.status(201).body(this.categoryService.create(category));
+       return ResponseEntity.status(201).body(this.categoryService.create(category)); // persists into database and returns new category
     }
 
-    // add annotation to call this method for a PUT (update) action - the url path must include the categoryId
-    // add annotation to ensure that only an ADMIN can call this function
-    public Category updateCategory(@PathVariable int id, @RequestBody Category category)
+    @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')") // only allows administrators to update category; checks before method runs / role based access control
+    public ResponseEntity<Category> updateCategory(@PathVariable int id, @RequestBody Category category)
     {
-        // update the category by id and return the updated category (200 OK)
-        return null;
+        return this.categoryService.update(id, category)
+         .map(updatedCategory -> ResponseEntity.status(200).body(category))
+         .orElse(ResponseEntity.notFound().build());
     }
 
 
-    // add annotation to call this method for a DELETE action - the url path must include the categoryId
-    // add annotation to ensure that only an ADMIN can call this function
+    @DeleteMapping
+    @PreAuthorize("hasRole('ADMIN')") // only allows administrators to delete category; checks before method runs / role based access control
     public ResponseEntity<Void> deleteCategory(@PathVariable int id)
     {
         // delete the category by id and return status 204 No Content
