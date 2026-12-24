@@ -2,6 +2,7 @@ package org.yearup.controllers;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.yearup.models.Category;
 import org.yearup.models.Product;
@@ -16,8 +17,8 @@ import java.util.List;
 @CrossOrigin // allows front-end to communicate with API
 public class CategoriesController
 {
-    private CategoryService categoryService;
-    private ProductService productService;
+    private final CategoryService categoryService;
+    private final ProductService productService;
 
 
     @Autowired  // constructor injection to create bean and object dependencies
@@ -41,20 +42,17 @@ public class CategoriesController
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // the url to return all products in category 1 would look like this
-    // https://localhost:8080/categories/1/products
-    @GetMapping("/{categoryId}/products")
+    @GetMapping("/{categoryId}/products") // https://localhost:8080/categories/1/products
     public ResponseEntity<List<Product>> getProductsById(@PathVariable int categoryId)
     {
         return ResponseEntity.status(200).body(this.productService.listByCategoryId(categoryId));
     }
 
-    // add annotation to call this method for a POST action
-    // add annotation to ensure that only an ADMIN can call this function
-    public ResponseEntity<Category> addCategory(@RequestBody Category category)
+    @PostMapping
+    @PreAuthorize("hasRole('ADMIN')") // only allows administrators to insert, update, or delete category; checks before method runs / role based access control
+    public ResponseEntity<Category> addCategory(@RequestBody Category category) // what data is request carrying
     {
-        // insert the category and return it with status 201 Created
-        return null;
+       return ResponseEntity.status(201).body(this.categoryService.create(category));
     }
 
     // add annotation to call this method for a PUT (update) action - the url path must include the categoryId
