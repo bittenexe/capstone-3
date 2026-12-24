@@ -27,17 +27,18 @@ public class CategoriesController
     }
 
 
-    @GetMapping
+    @GetMapping //maps an incoming HTTP GET request
     public ResponseEntity<List<Category>> getAll()
     {
         return ResponseEntity.status(200).body(categoryService.getAllCategories());
     }
 
-    // add the appropriate annotation for a get action
-    public Category getById(@PathVariable int id)
+    @GetMapping("/{id}")
+    public ResponseEntity<Category> getById(@PathVariable int id)
     {
-        // get the category by id
-        return null;
+        return categoryService.getById(id)
+                .map(category -> ResponseEntity.status(200).body(category))
+                .orElse(ResponseEntity.notFound().build());
     }
 
     // the url to return all products in category 1 would look like this
