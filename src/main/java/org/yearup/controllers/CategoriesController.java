@@ -11,16 +11,16 @@ import org.yearup.service.ProductService;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/categories")
+@RequestMapping("/categories") // defines URL base path
 
-@CrossOrigin
+@CrossOrigin // allows front-end to communicate with API
 public class CategoriesController
 {
     private CategoryService categoryService;
     private ProductService productService;
 
 
-    @Autowired
+    @Autowired  // constructor injection to create bean and object dependencies
     CategoriesController(CategoryService categoryService, ProductService productService) {
         this.categoryService = categoryService;
         this.productService = productService;
@@ -28,10 +28,9 @@ public class CategoriesController
 
 
     @GetMapping
-    public List<Category> getAll()
+    public ResponseEntity<List<Category>> getAll()
     {
-        // find and return all categories
-        return null;
+        return ResponseEntity.status(200).body(categoryService.getAllCategories());
     }
 
     // add the appropriate annotation for a get action
