@@ -48,28 +48,30 @@ public class CategoriesController
         return ResponseEntity.status(200).body(this.productService.listByCategoryId(categoryId));
     }
 
-    @PostMapping
+    @PostMapping // maps an incoming HTTP POST request to this method
     @PreAuthorize("hasRole('ADMIN')") // only allows administrators to add new category; checks before method runs / role based access control
     public ResponseEntity<Category> addCategory(@RequestBody Category category) // what data is request carrying
     {
        return ResponseEntity.status(201).body(this.categoryService.create(category)); // persists into database and returns new category
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/{id}") // maps an incoming HTTP PUT request to this method
     @PreAuthorize("hasRole('ADMIN')") // only allows administrators to update category; checks before method runs / role based access control
     public ResponseEntity<Category> updateCategory(@PathVariable int id, @RequestBody Category category)
     {
         return this.categoryService.update(id, category)
-         .map(updatedCategory -> ResponseEntity.status(200).body(category))
-         .orElse(ResponseEntity.notFound().build());
+             .map(updatedCategory -> ResponseEntity.status(200).body(updatedCategory))
+             .orElse(ResponseEntity.notFound().build());
     }
 
 
-    @DeleteMapping
+    @DeleteMapping("/{id}") // maps an incoming HTTP DELETE request to this method
     @PreAuthorize("hasRole('ADMIN')") // only allows administrators to delete category; checks before method runs / role based access control
     public ResponseEntity<Void> deleteCategory(@PathVariable int id)
     {
-        // delete the category by id and return status 204 No Content
-        return null;
+        this.categoryService.delete(id);
+        return ResponseEntity.status(204).build();
+
     }
+
 }
