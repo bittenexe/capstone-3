@@ -6,9 +6,6 @@ import org.yearup.repository.CategoryRepository;
 
 import java.util.List;
 
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -36,14 +33,18 @@ public class CategoryService
         return categoryRepository.save(category);
     }
 
-    public Category update(int categoryId, Category category)
+    public Optional<Category> update(int categoryId, Category category)
     {
-        // update category and return the updated category
-        return null;
+        return categoryRepository.findById(categoryId).map(existing -> {
+            existing.setCategoryId(categoryId);
+            existing.setName(category.getName());
+            existing.setDescription(category.getDescription());
+            return categoryRepository.save(existing);
+        });
     }
 
-    public void delete(int categoryId)
-    {
+    public void delete(int categoryId) {
         // delete category
     }
 }
+
