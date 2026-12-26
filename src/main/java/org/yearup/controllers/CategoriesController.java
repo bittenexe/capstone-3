@@ -21,7 +21,7 @@ public class CategoriesController
     private final ProductService productService;
 
 
-    @Autowired  // constructor injection to create bean and object dependencies
+    @Autowired  // constructor injection to create bean and supplies object dependencies
     CategoriesController(CategoryService categoryService, ProductService productService) {
         this.categoryService = categoryService;
         this.productService = productService;
