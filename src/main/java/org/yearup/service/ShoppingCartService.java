@@ -36,15 +36,24 @@ public class ShoppingCartService {
         CartItem existingItem = this.shoppingCartRepository.findByUserIdAndProductId(userId, productId);
         if (existingItem != null) {
             existingItem.setQuantity(existingItem.getQuantity() + 1); // increments quantity by 1
-            shoppingCartRepository.save(existingItem); // saves updated item
+            this.shoppingCartRepository.save(existingItem); // saves updated item
         } else {
             CartItem newItem = new CartItem(); // empty cart item
             newItem.setUserId(userId); // who
             newItem.setProductId(productId); // what
             newItem.setQuantity(1); // how many
-            shoppingCartRepository.save(newItem); // saves new item
+            this.shoppingCartRepository.save(newItem); // saves new item
         }
         return getByUserId(userId); // returns the new item into the shopping cart
+    }
+
+    public ShoppingCart updatedItem(int userId, int productId, int quantity) {
+        CartItem existingItem = this.shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+        if (existingItem != null) {
+            existingItem.setQuantity(quantity); // sets the quantity to the requested value
+            shoppingCartRepository.save(existingItem); // saves updated item
+        }
+        return getByUserId(userId);
     }
 }
 
