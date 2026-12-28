@@ -19,20 +19,19 @@ import java.security.Principal;
 @RequestMapping("/cart")
 @PreAuthorize("isAuthenticated()") // only logged in users should have access to these actions
 @CrossOrigin
-public class ShoppingCartController
-{
+public class ShoppingCartController {
     private final ShoppingCartRepository shoppingCartRepository;
     // a shopping cart controller depends on the service layer
     private ShoppingCartService shoppingCartService;
     private UserService userService;
 
-    @Autowired // constructor injection to create bean and supplies object dependencies
+    @Autowired
+        // constructor injection to create bean and supplies object dependencies
     ShoppingCartController(ShoppingCartService shoppingCartService, UserService userService, ShoppingCartRepository shoppingCartRepository) {
         this.shoppingCartService = shoppingCartService;
         this.userService = userService;
         this.shoppingCartRepository = shoppingCartRepository;
     }
-
 
 
     // each method in this controller requires a Principal object as a parameter
@@ -50,13 +49,17 @@ public class ShoppingCartController
 
 
     // add a POST method to add a product to the cart - the url should be
-    @PostMapping("/products/{productid}")
-    public ResponseEntity<ShoppingCart> addItem(@PathVariable int productid, Principal principal) {}
-
-       // return ResponseEntity.status(201).body(this.shoppingCartService.addItem()
-    //}
     // https://localhost:8080/cart/products/15  (15 is the productId to be added)
-    // return the updated cart with status 201 Created
+    @PostMapping("/products/{productid}")
+    public ResponseEntity<ShoppingCart> addItem(@PathVariable int productid, Principal principal) {
+
+        String userName = principal.getName();
+        User user = userService.getByUserName(userName);
+        int userId = user.getId();
+
+        return ResponseEntity.status(201).body(shoppingCartService.addItem(userId, productid));
+    }
+}
 
 
     // add a PUT method to update an existing product in the cart - the url should be
