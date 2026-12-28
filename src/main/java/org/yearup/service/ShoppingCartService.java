@@ -19,34 +19,33 @@ public class ShoppingCartService {
     }
 
     public ShoppingCart getByUserId(int userId) {
-        // load the user's cart rows, look up each product, and build the ShoppingCart
-        List<CartItem> cartItem = this.shoppingCartRepository.findByUserId(userId); // returns a list of cart items
+        List<CartItem> cartItems = this.shoppingCartRepository.findByUserId(userId); // returns a list of cart items
 
         ShoppingCart shoppingCart = new ShoppingCart(); // empty shopping cart
-        for (CartItem cartItems : cartItem) { // iterates through each cart item
-            Product product = this.productService.getById(cartItems.getProductId()); // retrieves product details by id
-            ShoppingCartItem addedIntoCart = new ShoppingCartItem(); // instantiate a new shopping cart item
-            addedIntoCart.setProduct(product); // assigns the retrieved product
-            addedIntoCart.setQuantity(cartItems.getQuantity()); // retrieves and assigns the quantity
-            shoppingCart.add(addedIntoCart); // adds item to the shopping cart
+        for (CartItem cartItem : cartItems) { // iterates through each cart item
+            Product product = this.productService.getById(cartItem.getProductId()); // retrieves product details
+            ShoppingCartItem shoppingCartItem = new ShoppingCartItem();
+            shoppingCartItem.setProduct(product); // assigns the retrieved product
+            shoppingCartItem.setQuantity(cartItem.getQuantity()); // assigns the quantity
+            shoppingCart.add(shoppingCartItem); // adds item to the shopping cart
         }
         return shoppingCart; // returns the populated shopping cart
     }
 
 
     public ShoppingCart addItem(int userId, int productId) {
-        CartItem existing = this.shoppingCartRepository.findByUserIdAndProductId(userId, productId);
-        if (existing != null) {
-            existing.setQuantity(existing.getQuantity() + 1);
-            shoppingCartRepository.save(existing);// retrieve the quantity, add by 1, update
+        CartItem existingItem = this.shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+        if (existingItem != null) {
+            existingItem.setQuantity(existingItem.getQuantity() + 1); // increments quantity by 1
+            shoppingCartRepository.save(existingItem); // saves updated item
         } else {
-            CartItem newItem = new CartItem(); // empty item in shopping cart
+            CartItem newItem = new CartItem(); // empty cart item
             newItem.setUserId(userId); // who
             newItem.setProductId(productId); // what
-            newItem.setQuantity(1); // sets to 1 quantity
-            shoppingCartRepository.save(newItem); // saves new Item
+            newItem.setQuantity(1); // how many
+            shoppingCartRepository.save(newItem); // saves new item
         }
-        return getByUserId(userId); // returns full shopping cart
+        return getByUserId(userId);
     }
 }
 
