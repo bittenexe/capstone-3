@@ -4,6 +4,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import org.yearup.models.CartItem;
 import org.yearup.models.ShoppingCart;
+import org.yearup.service.ShoppingCartService;
 
 import java.util.List;
 
@@ -14,9 +15,4 @@ public interface ShoppingCartRepository extends JpaRepository<CartItem, Integer>
     CartItem findByUserIdAndProductId(int userId, int productId);
 
     void deleteByUserId(int userId);
-
-    List<CartItem> userId(int userId);
-
 }
-
-
