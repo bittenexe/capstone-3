@@ -32,7 +32,6 @@ public class ShoppingCartService {
         return shoppingCart; // returns the populated shopping cart
     }
 
-
     public ShoppingCart addItem(int userId, int productId) {
         CartItem existingItem = this.shoppingCartRepository.findByUserIdAndProductId(userId, productId);
         if (existingItem != null) {
@@ -45,7 +44,7 @@ public class ShoppingCartService {
             newItem.setQuantity(1); // how many
             shoppingCartRepository.save(newItem); // saves new item
         }
-        return getByUserId(userId);
+        return getByUserId(userId); // returns the new item into the shopping cart
     }
 }
 
