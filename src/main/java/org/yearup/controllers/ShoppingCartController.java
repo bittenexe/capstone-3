@@ -1,13 +1,15 @@
 package org.yearup.controllers;
 
+import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import org.yearup.models.CartItem;
 import org.yearup.models.ShoppingCart;
 import org.yearup.models.User;
+import org.yearup.repository.ShoppingCartRepository;
+import org.yearup.service.ProductService;
 import org.yearup.service.ShoppingCartService;
 import org.yearup.service.UserService;
 
@@ -19,14 +21,16 @@ import java.security.Principal;
 @CrossOrigin
 public class ShoppingCartController
 {
+    private final ShoppingCartRepository shoppingCartRepository;
     // a shopping cart controller depends on the service layer
     private ShoppingCartService shoppingCartService;
     private UserService userService;
 
     @Autowired // constructor injection to create bean and supplies object dependencies
-    ShoppingCartController(ShoppingCartService shoppingCartService, UserService userService) {
+    ShoppingCartController(ShoppingCartService shoppingCartService, UserService userService, ShoppingCartRepository shoppingCartRepository) {
         this.shoppingCartService = shoppingCartService;
         this.userService = userService;
+        this.shoppingCartRepository = shoppingCartRepository;
     }
 
 
@@ -41,13 +45,16 @@ public class ShoppingCartController
         int userId = user.getId();
 
         // use the shoppingCartService to get all items in the cart and return the cart
-        return null;
+        return shoppingCartService.getByUserId(userId);
     }
 
 
-
-
     // add a POST method to add a product to the cart - the url should be
+    @PostMapping("/products/{productid}")
+    public ResponseEntity<ShoppingCart> addItem(@PathVariable int productid, Principal principal) {}
+
+       // return ResponseEntity.status(201).body(this.shoppingCartService.addItem()
+    //}
     // https://localhost:8080/cart/products/15  (15 is the productId to be added)
     // return the updated cart with status 201 Created
 
@@ -60,4 +67,4 @@ public class ShoppingCartController
     // add a DELETE method to clear all products from the current users cart
     // https://localhost:8080/cart  - return the (now empty) cart so the front end can refresh it (200 OK)
 
-}
+
