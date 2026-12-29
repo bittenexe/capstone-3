@@ -19,6 +19,7 @@ public class ShoppingCartService {
 
     }
 
+    // TODO: Fetch products before the loop to reduce database calls.
     public ShoppingCart getByUserId(int userId) {
         List<CartItem> cartItems = this.shoppingCartRepository.findByUserId(userId); // returns a list of cart items
 
@@ -48,6 +49,8 @@ public class ShoppingCartService {
         return getByUserId(userId); // returns the new item into the shopping cart
     }
 
+    // TODO: Rename method to updateItem.
+    // TODO: Handle cases where the item isn't in the cart.
     public ShoppingCart updatedItem(int userId, int productId, int quantity) {
         CartItem existingItem = this.shoppingCartRepository.findByUserIdAndProductId(userId, productId);
         if (existingItem != null) {

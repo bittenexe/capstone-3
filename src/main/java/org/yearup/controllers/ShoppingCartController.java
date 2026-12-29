@@ -58,7 +58,7 @@ public class ShoppingCartController {
         return ResponseEntity.status(201).body(this.shoppingCartService.addItem(userId, productId)); // adds the product through the service and returns the updated shopping cart with 201 Created
     }
 
-
+    // TODO: Return 404 if the item isn't in the user's cart.
     @PutMapping("/products/{productId}")
     public ResponseEntity<ShoppingCart> updatedItem(@PathVariable int productId, @RequestBody ShoppingCartItem shoppingCart, Principal principal) {
 
@@ -70,12 +70,12 @@ public class ShoppingCartController {
     }
 
     @DeleteMapping
-    public ResponseEntity<ShoppingCart> deleteItem(Principal principal) {
+    public ResponseEntity<ShoppingCart> deleteCart(Principal principal) {
 
         String userName = principal.getName();
         User user = this.userService.getByUserName(userName);
         int userId = user.getId();
-        return ResponseEntity.status(200).body(this.shoppingCartService.deleteCart(userId));
+        return ResponseEntity.status(200).body(this.shoppingCartService.deleteCart(userId)); // deletes shopping cart by userId
     }
 
 }
