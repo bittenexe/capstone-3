@@ -50,13 +50,13 @@ public class ShoppingCartService {
 
     public ShoppingCart addItem(int userId, int productId) {
         Product product = this.productService.getById(productId);
-        CartItem existingItem = this.shoppingCartRepository.findByUserIdAndProductId(userId, productId);
 
-        if (product == null) {
+        if (product == null) { // checks if the product exists in the database
             return null;
         }
 
-        if (existingItem != null) {
+        CartItem existingItem = this.shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+        if (existingItem != null) { 
             existingItem.setQuantity(existingItem.getQuantity() + 1); // increments quantity by 1
             this.shoppingCartRepository.save(existingItem); // saves updated item
         } else {
@@ -68,7 +68,6 @@ public class ShoppingCartService {
             this.shoppingCartRepository.save(newItem); // saves new item
         }
         return getByUserId(userId); // returns the new item into the shopping cart
-
     }
 
     public ShoppingCart updateItem(int userId, int productId, int quantity) {
