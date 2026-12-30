@@ -15,7 +15,7 @@ import java.security.Principal;
 @RestController
 @RequestMapping("/cart")
 @PreAuthorize("isAuthenticated()") // only logged in users should have access to these actions
-@CrossOrigin // connects back and front end to same domain to avoid Same-Origin Policy
+@CrossOrigin // allows the frontend (on a different port) to make requests to this API
 public class ShoppingCartController {
 
     // a shopping cart controller depends on the service layer
@@ -55,7 +55,7 @@ public class ShoppingCartController {
         if (updatedCart == null) {
             return ResponseEntity.notFound().build(); // http 404 status code if item wasn't found
         } else {
-            return ResponseEntity.status(201).body(updatedCart); // returns the new added item through the service and returns with 201 Created
+            return ResponseEntity.status(201).body(updatedCart); // returns the updated cart through the service and returns with 201 Created
         }
     }
 
@@ -74,7 +74,7 @@ public class ShoppingCartController {
         if (updatedCart == null) {
             return ResponseEntity.notFound().build(); // http 404 status code if item wasn't found
         } else {
-            return ResponseEntity.status(200).body(updatedCart); // returns the quantity through the service and returns the updated shopping cart with 200 Created
+            return ResponseEntity.status(200).body(updatedCart); // returns the quantity through the service and returns the updated shopping cart with 200 OK
         }
     }
 
