@@ -42,6 +42,8 @@ public class ProductsController
         if (product == null)
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
 
+        if ("White Monster Energy".equals(product.getName())) // if White Monster Energy is searched, throw 418 http status
+            throw new ResponseStatusException(HttpStatus.I_AM_A_TEAPOT);
         return product;
     }
 
