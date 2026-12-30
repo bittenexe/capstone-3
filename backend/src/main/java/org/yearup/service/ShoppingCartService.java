@@ -21,7 +21,7 @@ public class ShoppingCartService {
         this.productService = productService;
     }
 
-    // builds the shopping cart using bulk product lookups and a HashMap for less database calls 
+    // builds the shopping cart using bulk product lookups and a HashMap for less database calls
     public ShoppingCart getByUserId(int userId) {
         List<CartItem> cartItems = this.shoppingCartRepository.findByUserId(userId); // returns a list of cart items
 
@@ -73,11 +73,15 @@ public class ShoppingCartService {
     public ShoppingCart updateItem(int userId, int productId, int quantity) {
         CartItem existingItem = this.shoppingCartRepository.findByUserIdAndProductId(userId, productId);
 
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Quantity must be positive"); // throws exception when quantity is less than 0
+        }
+
         if (existingItem != null) {
             existingItem.setQuantity(quantity); // sets the quantity to the requested value
             this.shoppingCartRepository.save(existingItem); // saves updated item
         } else {
-            return null; // handle cases where the item isn't in the cart
+            throw new RuntimeException("Item not found."); // handle cases where the item isn't in the cart
         }
         return getByUserId(userId);
     }
