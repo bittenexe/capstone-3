@@ -1,6 +1,8 @@
 package org.yearup.service;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.Product;
 import org.yearup.repository.ProductRepository;
 
@@ -17,8 +19,13 @@ public class ProductService
         this.productRepository = productRepository;
     }
 
-    public List<Product> search(Integer categoryId, BigDecimal minPrice, BigDecimal maxPrice, String subCategory)
+    public List<Product> search(Integer categoryId, BigDecimal minPrice, BigDecimal maxPrice, String subCategory, String query)
     {
+
+        if ("White Monster".equalsIgnoreCase(query) || "White Monster Energy".equalsIgnoreCase(query) || "Monster".equalsIgnoreCase(query)) {
+            throw new ResponseStatusException(HttpStatus.I_AM_A_TEAPOT); // if White Monster or a variant is searched, throw 418 http status
+        };
+
         List<Product> products = categoryId != null
                 ? productRepository.findByCategoryId(categoryId)
                 : productRepository.findAll();
