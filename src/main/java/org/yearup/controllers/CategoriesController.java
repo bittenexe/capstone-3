@@ -45,6 +45,8 @@ public class CategoriesController
     @GetMapping("/{categoryId}/products") // https://localhost:8080/categories/1/products
     public ResponseEntity<List<Product>> getProductsById(@PathVariable int categoryId)
     {
+        if (this.categoryService.getById(categoryId).isEmpty()) { // checks if the category exists before retrieving its products
+            return ResponseEntity.notFound().build(); }
         return ResponseEntity.status(200).body(this.productService.listByCategoryId(categoryId));
     }
 
@@ -69,6 +71,9 @@ public class CategoriesController
     @PreAuthorize("hasRole('ADMIN')") // only allows administrators to delete category; checks before method runs / role based access control
     public ResponseEntity<Void> deleteCategory(@PathVariable int id)
     {
+        if (this.categoryService.getById(id).isEmpty()) // checks if the category exists before deletion
+            return ResponseEntity.notFound().build();
+
         this.categoryService.delete(id);
         return ResponseEntity.status(204).build();
 
