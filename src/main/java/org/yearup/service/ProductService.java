@@ -40,6 +40,10 @@ public class ProductService
         return productRepository.findById(productId).orElse(null);
     }
 
+    public List<Product> getProductsByIds(List<Integer> ids) {
+        return productRepository.findAllById(ids);
+    }
+
     public Product create(Product product)
     {
         product.setProductId(0);
@@ -64,4 +68,7 @@ public class ProductService
     {
         productRepository.deleteById(productId);
     }
+
+
+
 }
