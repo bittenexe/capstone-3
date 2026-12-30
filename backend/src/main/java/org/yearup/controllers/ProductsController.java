@@ -11,6 +11,7 @@ import org.yearup.service.ProductService;
 import java.math.BigDecimal;
 import java.util.List;
 
+
 @RestController
 @RequestMapping("products")
 @CrossOrigin
@@ -28,9 +29,10 @@ public class ProductsController
     public List<Product> search(@RequestParam(name="cat", required = false) Integer categoryId,
                                 @RequestParam(name="minPrice", required = false) BigDecimal minPrice,
                                 @RequestParam(name="maxPrice", required = false) BigDecimal maxPrice,
-                                @RequestParam(name="subCategory", required = false) String subCategory)
+                                @RequestParam(name="subCategory", required = false) String subCategory,
+                                @RequestParam(name = "q", required = false) String query)
     {
-        return productService.search(categoryId, minPrice, maxPrice, subCategory);
+        return productService.search(categoryId, minPrice, maxPrice, subCategory, query);
     }
 
     @GetMapping("{id}")
@@ -41,9 +43,6 @@ public class ProductsController
 
         if (product == null)
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
-
-        if ("White Monster Energy".equals(product.getName())) // if White Monster Energy is searched, throw 418 http status
-            throw new ResponseStatusException(HttpStatus.I_AM_A_TEAPOT);
         return product;
     }
 
