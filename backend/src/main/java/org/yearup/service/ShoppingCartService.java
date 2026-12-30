@@ -21,7 +21,7 @@ public class ShoppingCartService {
         this.productService = productService;
     }
 
-    // TODO: Fetch products before the loop to reduce database calls.
+    // builds the shopping cart using bulk product lookups and a HashMap for less database calls 
     public ShoppingCart getByUserId(int userId) {
         List<CartItem> cartItems = this.shoppingCartRepository.findByUserId(userId); // returns a list of cart items
 
