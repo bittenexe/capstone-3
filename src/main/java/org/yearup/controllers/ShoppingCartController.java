@@ -68,6 +68,9 @@ public class ShoppingCartController {
 
         ShoppingCart updatedCart = this.shoppingCartService.updateItem(userId, productId, shoppingCart.getQuantity());
 
+        if(shoppingCart.getQuantity() < 1) // checking for quantities less than 1
+            return ResponseEntity.badRequest().build(); // http 400 status code
+
         if (updatedCart == null) {
             return ResponseEntity.notFound().build(); // http 404 status code if item wasn't found
         } else {
