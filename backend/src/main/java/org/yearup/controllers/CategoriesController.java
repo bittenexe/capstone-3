@@ -38,7 +38,7 @@ public class CategoriesController
     public ResponseEntity<Category> getById(@PathVariable int id)
     {
         return this.categoryService.getById(id)
-                .map(category -> ResponseEntity.status(200).body(category)) // Optional<T> wraps HTTP status response in body or skips to empty 404 if null, explicitly
+                .map(category -> ResponseEntity.status(200).body(category)) // Optional<T> is a container that either holds a non-null value or is empty, explicitly
                 .orElse(ResponseEntity.notFound().build());
     }
 
