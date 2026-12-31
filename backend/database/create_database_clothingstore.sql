@@ -96,26 +96,24 @@ CREATE TABLE shopping_cart (
 
 
 /*  INSERT Users  */
-INSERT INTO users (username, hashed_password, role) 
+INSERT INTO users (username, hashed_password, role)
 VALUES  ('user','$2a$10$NkufUPF3V8dEPSZeo1fzHe9ScBu.LOay9S3N32M84yuUM2OJYEJ/.','ROLE_USER'),
-        ('admin','$2a$10$lfQi9jSfhZZhfS6/Kyzv3u3418IgnWXWDQDk7IbcwlCFPgxg9Iud2','ROLE_ADMIN'),
-        ('george','$2a$10$lfQi9jSfhZZhfS6/Kyzv3u3418IgnWXWDQDk7IbcwlCFPgxg9Iud2','ROLE_USER');
+        ('admin','$2a$10$lfQi9jSfhZZhfS6/Kyzv3u3418IgnWXWDQDk7IbcwlCFPgxg9Iud2','ROLE_ADMIN');
 
 /* INSERT Profiles */
 INSERT INTO profiles (user_id, first_name, last_name, phone, email, address, city, state, zip)
 VALUES  (1, 'Joe', 'Joesephus', '800-555-1234', 'joejoesephus@email.com', '789 Oak Avenue', 'Dallas', 'TX', '75051'),
-        (2, 'Adam', 'Admamson', '800-555-1212', 'aaadamson@email.com', '456 Elm Street','Dallas','TX','75052'),
-        (3, 'George', 'Jetson', '800-555-9876', 'george.jetson@email.com', '123 Birch Parkway','Dallas','TX','75051')     ;
+        (2, 'Adam', 'Admamson', '800-555-1212', 'aaadamson@email.com', '456 Elm Street','Dallas','TX','75052');
 
 /* INSERT Categories */
-INSERT INTO categories (name, description) 
+INSERT INTO categories (name, description)
 VALUES  ('Tops', 'T-shirts, hoodies, sweaters, jackets, and other upper body clothing.'),
         ('Bottoms', 'Jeans, pants, shorts, skirts, and other lower body clothing.'),
         ('Shoes', 'Sneakers, boots, dress shoes, sandals, and all footwear.');
 
 /* INSERT Products */
 -- Tops (Category 1)
-INSERT INTO products (name, price, category_id, description, image_url, stock, featured, subcategory) 
+INSERT INTO products (name, price, category_id, description, image_url, stock, featured, subcategory)
 VALUES  ('ButterGoods Classic Logo Hoodie', 89.99, 1, 'Australian streetwear brand with quality construction.', 'buttergoods-hoodie.jpg', 25, 1, 'Black'),
         ('Champion Powerblend Hoodie', 54.99, 1, 'Classic athletic hoodie with C logo.', 'champion-hoodie.jpg', 40, 1, 'Gray'),
         ('Plain White T-Shirt', 19.99, 1, 'Basic cotton crew neck t-shirt.', 'white-tshirt.jpg', 100, 1, 'White'),
@@ -131,27 +129,27 @@ VALUES  ('ButterGoods Classic Logo Hoodie', 89.99, 1, 'Australian streetwear bra
         ('Long Sleeve Shirt', 32.99, 1, 'Basic long sleeve cotton shirt.', 'long-sleeve-shirt.jpg', 55, 0, 'Gray'),
         ('Cardigan Sweater', 64.99, 1, 'Open-front knit cardigan.', 'cardigan.jpg', 30, 0, 'Beige'),
         ('Blouse', 39.99, 1, 'Elegant button-up blouse.', 'blouse.jpg', 40, 0, 'White'),
-        
-        
+
+
         ('Floral Dress', 64.99, 1, 'Pretty dress with floral print.', 'floral-dress.jpg', 20, 0, 'Pink'),
         ('Wrap Dress', 69.99, 1, 'Flattering wrap-style dress.', 'wrap-dress.jpg', 25, 1, 'Navy'),
         ('Jean Jacket', 74.99, 1, 'Classic denim jacket for women.', 'womens-jean-jacket.jpg', 30, 0, 'Blue');
 
 -- Bottoms (Category 2)
-INSERT INTO products (name, price, category_id, description, image_url, stock, featured, subcategory) 
+INSERT INTO products (name, price, category_id, description, image_url, stock, featured, subcategory)
 VALUES  ('Blue Jeans', 69.99, 2, 'Classic straight-fit denim jeans.', 'blue-jeans.jpg', 50, 1, 'Blue'),
         ('Black Jeans', 69.99, 2, 'Modern black denim jeans.', 'black-jeans.jpg', 45, 1, 'Black'),
         ('High-Waisted Jeans', 74.99, 2, 'Modern high-rise skinny jeans.', 'high-waist-jeans.jpg', 45, 1, 'Blue'),
         ('Khaki Chinos', 54.99, 2, 'Casual dress pants in khaki color.', 'khaki-chinos.jpg', 40, 0, 'Khaki'),
         ('Track Pants', 49.99, 2, 'Comfortable athletic sweatpants.', 'track-pants.jpg', 35, 0, 'Black'),
-        
+
         ('Denim Shorts', 34.99, 2, 'Classic mid-rise denim shorts.', 'denim-shorts.jpg', 50, 0, 'Blue'),
-        
-        
+
+
 
         ('Dress Pants', 54.99, 2, 'Formal trousers for business occasions.', 'dress-pants.jpg', 30, 0, 'Charcoal'),
         ('Sweatpants', 44.99, 2, 'Comfortable cotton blend sweatpants.', 'sweatpants.jpg', 40, 0, 'Gray'),
-        
+
         ('Cargo Pants', 59.99, 2, 'Utility pants with multiple pockets.', 'cargo-pants.jpg', 25, 0, 'Olive'),
         ('Athletic Shorts', 29.99, 2, 'Performance shorts for working out.', 'athletic-shorts.jpg', 50, 0, 'Black'),
         ('Pleated Skirt', 44.99, 2, 'Classic pleated school-style skirt.', 'pleated-skirt.jpg', 30, 0, 'Navy'),
@@ -161,7 +159,7 @@ VALUES  ('Blue Jeans', 69.99, 2, 'Classic straight-fit denim jeans.', 'blue-jean
         ('Bermuda Shorts', 39.99, 2, 'Knee-length casual shorts.', 'bermuda-shorts.jpg', 45, 0, 'Tan');
 
 -- Shoes (Category 3)
-INSERT INTO products (name, price, category_id, description, image_url, stock, featured, subcategory) 
+INSERT INTO products (name, price, category_id, description, image_url, stock, featured, subcategory)
 VALUES  ('Adidas Campus Sneakers', 89.99, 3, 'Retro suede sneakers with three stripes branding.', 'adidas-campus.jpg', 35, 1, 'Green'),
         ('Reebok Classic Leather', 79.99, 3, 'Iconic white leather sneakers with classic styling.', 'reebok-classic.jpg', 40, 1, 'White'),
         ('White Canvas Sneakers', 49.99, 3, 'Basic canvas lace-up sneakers.', 'white-canvas-shoes.jpg', 60, 1, 'White'),
@@ -175,8 +173,8 @@ VALUES  ('Adidas Campus Sneakers', 89.99, 3, 'Retro suede sneakers with three st
         ('Dress Shoes', 199.99, 3, 'Formal leather dress shoes.', 'dress-shoes.jpg', 25, 0, 'Black'),
         ('Rain Boots', 44.99, 3, 'Waterproof rubber boots.', 'rain-boots.jpg', 30, 0, 'Yellow'),
         ('Hiking Boots', 119.99, 3, 'Sturdy outdoor hiking boots.', 'hiking-boots.jpg', 15, 0, 'Brown'),
-        ('Ballet Flats', 39.99, 3, 'Simple women\'s flat shoes.', 'ballet-flats.jpg', 40, 0, 'Black'),
-        ('Heels', 69.99, 3, 'Classic women\'s dress heels.', 'heels.jpg', 25, 0, 'Black'),
+        ('Ballet Flats', 39.99, 3, 'Simple women''s flat shoes.', 'ballet-flats.jpg', 40, 0, 'Black'),
+        ('Heels', 69.99, 3, 'Classic women''s dress heels.', 'heels.jpg', 25, 0, 'Black'),
         ('Winter Boots', 99.99, 3, 'Insulated boots for cold weather.', 'winter-boots.jpg', 20, 0, 'Black'),
         ('Basketball Shoes', 99.99, 3, 'High-performance shoes for basketball.', 'basketball-shoes.jpg', 30, 0, 'Black'),
         ('Skateboard Shoes', 64.99, 3, 'Durable shoes designed for skateboarding.', 'skate-shoes.jpg', 35, 0, 'Black'),
@@ -189,7 +187,41 @@ VALUES  ('ButterGoods Classic Logo Hoodie', 94.99, 1, 'Limited edition ButterGoo
         ('Champion Powerblend Hoodie', 59.99, 1, 'Champion hoodie in different colorway.', 'champion-hoodie.jpg', 25, 0, 'Navy'),
         ('Adidas Campus Sneakers', 94.99, 3, 'Retro suede sneakers in navy colorway.', 'adidas-campus.jpg', 25, 0, 'Navy');
 
--- add shopping cart items
-INSERT INTO shopping_cart (user_id, product_id, quantity)
-VALUES  (3, 8, 1),
-        (3, 10, 1);
+-- All new products
+-- Tops (Category 1)
+INSERT INTO products (name, price, category_id, description, image_url, stock, featured, subcategory)
+VALUES  ('Checkered Zip-Up Hoodie', 54.99, 1, 'Black and white checkerboard zip hoodie with front pockets.', 'checkered-zip-hoodie.jpg', 30, 1, 'Black'),
+        ('Striped Thermal Long Sleeve', 34.99, 1, 'Pink and black striped waffle-knit thermal top.', 'pink-striped-thermal.jpg', 35, 0, 'Pink'),
+        ('Underground Tour 06 Tee', 29.99, 1, 'Faded charcoal graphic tee with skull and crossbones print.', 'underground-tour-tee.jpg', 45, 0, 'Charcoal'),
+        ('Skull Bow Baby Tee', 24.99, 1, 'Cropped black ringer tee with green skull and star print.', 'skull-bow-baby-tee.jpg', 40, 1, 'Black'),
+        ('Purple Velour Star Jacket', 59.99, 1, 'Velour zip-up track jacket with rhinestone STAR design on the back.', 'purple-velour-star-jacket.jpg', 20, 1, 'Purple'),
+        ('Striped Arm Warmers', 14.99, 1, 'Purple and black striped fingerless arm warmers.', 'striped-arm-warmers.jpg', 60, 0, 'Purple'),
+        ('Skeleton Wings Zip Hoodie', 69.99, 1, 'Distressed black zip hoodie with ribcage and wings print.', 'skeleton-wings-hoodie.jpg', 25, 1, 'Black'),
+        ('Cassette Raglan Tee', 29.99, 1, 'Three-quarter sleeve raglan tee with retro cassette graphic.', 'cassette-raglan-tee.jpg', 40, 0, 'White'),
+        ('Studded Denim Vest', 64.99, 1, 'Washed black denim vest with pyramid studs and frayed armholes.', 'studded-denim-vest.jpg', 15, 0, 'Black'),
+        ('Oversized White Tee', 22.99, 1, 'Boxy heavyweight cotton crew neck tee.', 'oversized-white-tee.jpg', 80, 0, 'White'),
+        ('Red Plaid Flannel', 49.99, 1, 'Red, black and white plaid flannel with two chest pockets.', 'red-plaid-flannel.jpg', 30, 0, 'Red'),
+        ('Faux Fur Coat', 99.99, 1, 'Mid-length brown faux fur coat with a notched collar.', 'faux-fur-coat.jpg', 15, 1, 'Brown'),
+        ('Pink Velour Tracksuit Set', 89.99, 1, 'Matching velour zip hoodie and flared drawstring pants.', 'pink-velour-tracksuit.jpg', 25, 1, 'Pink'),
+        ('Rhinestone Star Halter Top', 24.99, 1, 'Black tie-neck halter top with a rhinestone star.', 'star-halter-top.jpg', 40, 0, 'Black'),
+        ('Ninja Outfit Set', 119.99, 1, 'Black hooded ninja outfit with wrap top, sash, pants and arm and leg wraps.', 'ninja-outfit.jpg', 15, 1, 'Black'),
+        ('Ninja Balaclava', 14.99, 1, 'Black full-head mask with an open eye area.', 'ninja-balaclava.jpg', 60, 0, 'Black');
+
+-- Bottoms (Category 2)
+INSERT INTO products (name, price, category_id, description, image_url, stock, featured, subcategory)
+VALUES  ('Ripped Skinny Jeans with Studded Belt', 64.99, 2, 'Black skinny jeans with ripped knees and a pyramid stud belt.', 'ripped-skinny-jeans-studded-belt.jpg', 30, 0, 'Black'),
+        ('Plaid Bondage Pants', 74.99, 2, 'Wide-leg plaid pants with chains, straps and zip cargo pockets.', 'plaid-bondage-pants.jpg', 20, 1, 'Red'),
+        ('Camo Cargo Pants', 64.99, 2, 'Baggy woodland camo cargo pants with strap details.', 'camo-cargo-pants.jpg', 30, 0, 'Camo'),
+        ('Denim Mini Skirt', 34.99, 2, 'Distressed denim mini skirt with a frayed hem.', 'denim-mini-skirt.jpg', 35, 0, 'Blue'),
+        ('JNCO Baggy Jeans', 89.99, 2, 'Wide-leg jeans with embroidered back pocket logo.', 'jnco-baggy-jeans.jpg', 20, 1, 'Blue'),
+        ('Apple Pocket Flare Jeans', 74.99, 2, 'Flared jeans with gold apple embroidery on the back pockets.', 'apple-pocket-flare-jeans.jpg', 30, 0, 'Blue'),
+        ('Olive Multi-Pocket Cargos', 64.99, 2, 'Relaxed olive cargo pants with eight pockets and drawstring hems.', 'olive-multi-pocket-cargos.jpg', 35, 0, 'Olive');
+
+-- Shoes (Category 3)
+INSERT INTO products (name, price, category_id, description, image_url, stock, featured, subcategory)
+VALUES  ('Osiris Skate Shoes', 79.99, 3, 'Chunky black skate shoes with pink and white accents.', 'osiris-skate-shoes.jpg', 25, 1, 'Black'),
+        ('Vans Checkerboard Slip-On', 59.99, 3, 'Classic checkerboard canvas slip-on shoes.', 'vans-checkerboard-slip-on.jpg', 50, 1, 'White'),
+        ('Converse Knee-High Sneakers', 89.99, 3, 'Black canvas knee-high lace-up sneakers.', 'converse-knee-high.jpg', 20, 0, 'Black'),
+        ('Brown Leather Clogs', 69.99, 3, 'Leather platform clogs with wooden soles and brass studs.', 'brown-leather-clogs.jpg', 25, 0, 'Brown'),
+        ('Vans Old Skool', 69.99, 3, 'Black suede and canvas sneakers with a white side stripe.', 'vans-old-skool.jpg', 45, 1, 'Black'),
+        ('Tabi Ninja Boots', 59.99, 3, 'Black split-toe tabi boots with rubber soles.', 'tabi-ninja-boots.jpg', 25, 0, 'Black');
