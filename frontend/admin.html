@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Manage Store | MyShop</title>
+  <link rel="stylesheet" href="css/myshop.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script defer src="js/lib/axios.min.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/admin.js"></script>
+</head>
+<body>
+<header>
+  <div class="utility"><a href="index.html#home">MyShop.com</a> | <a href="index.html#home">Home</a>
+    <a class="right" href="index.html#myspace">MySpace Profile</a> | <a href="index.html#logout">Log Out</a>
+  </div>
+  <div class="banner">
+    <a class="brand" href="index.html#home">
+      <span class="crew" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>MyShop<small>a place for fits</small></span>
+    </a>
+    <strong>Manage Store</strong>
+  </div>
+  <nav><a href="index.html#home">Storefront</a><a href="index.html#all-products">Catalogues</a>
+    <a href="#products">Manage Products</a><a href="#categories">Manage Categories</a></nav>
+</header>
+<main>
+  <p id="notice" role="status"></p>
+  <button id="retry" hidden>Reload catalogue</button>
+  <div id="manager" hidden>
+    <section id="products">
+      <h2>Products <span id="count"></span></h2>
+      <div class="toolbar">
+        <label>Find <input id="find" type="search" placeholder="Product name or ID"></label>
+        <select id="filterCategory" aria-label="Filter by category"></select>
+        <button id="addProduct" class="right orange">+ Add Product</button>
+      </div>
+      <div class="scroll"><table aria-label="Products">
+        <thead><tr><th>ID</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+        <tbody id="productRows"></tbody>
+      </table></div>
+    </section>
+    <section id="categories">
+      <h2>Categories <button id="addCategory">+ Add Category</button></h2>
+      <div class="scroll"><table aria-label="Categories">
+        <thead><tr><th>ID</th><th>Name</th><th>Description</th><th>Products</th><th>Actions</th></tr></thead>
+        <tbody id="categoryRows"></tbody>
+      </table></div>
+    </section>
+    <a href="#products">Back to products</a>
+  </div>
+</main>
+<dialog id="editor" aria-labelledby="heading">
+  <form id="editForm">
+    <h2 id="heading"></h2>
+    <fieldset id="fields">
+      <label>Name <input name="name" maxlength="100" required pattern=".*\S.*"></label>
+      <label>Description <textarea name="description" rows="3"></textarea></label>
+      <fieldset id="productFields">
+        <label>Category <select name="categoryId" required></select></label>
+        <label>Color / subcategory <input name="subCategory" maxlength="20"></label>
+        <label>Price ($) <input name="price" max="99999999.99" type="number" min="0" step="0.01" required></label>
+        <label>Stock <input name="stock" max="2147483647" type="number" min="0" step="1" required></label>
+        <label>Image filename <input name="imageUrl" maxlength="200" placeholder="black-tshirt.jpg"></label>
+        <small>Use an existing filename from images/products/.</small>
+        <label>Featured <input name="featured" type="checkbox"></label>
+      </fieldset>
+    </fieldset>
+    <p id="question" hidden></p>
+    <p id="error" role="alert"></p>
+    <div class="toolbar"><button id="save" type="submit">Save</button><button type="button" id="cancel">Cancel</button></div>
+  </form>
+</dialog>
+</body>
+</html>
