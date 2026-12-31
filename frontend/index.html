@@ -1,47 +1,277 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-
-    <!--  CSS  -->
-    <link rel="stylesheet" href="css/lib/bootstrap.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="css/main.css">
-
-    <!--  JS  -->
-    <script src="js/lib/axios.min.js"></script>
-    <script src="js/lib/mustache.js"></script>
-    <script src="js/lib/bootstrap.min.js"></script>
-    <script src="js/lib/jquery.min.js"></script>
-
-    <script src="js/config.js"></script>
-    <script src="js/template-builder.js"></script>
-    <script src="js/services/products-service.js"></script>
-    <script src="js/services/categories-service.js"></script>
-    <script src="js/services/user-service.js"></script>
-    <script src="js/services/profile-service.js"></script>
-    <script src="js/services/shoppingcart-service.js"></script>
-
-    <script src="js/filter.js"></script>
-
-
-    <script src="js/application.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyShop • a place for fits</title>
+  <link rel="stylesheet" href="css/myshop.css">
+  <script defer src="js/lib/axios.min.js"></script>
+  <script defer src="js/lib/mustache-4.2.0.min.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/product-images.js"></script>
+  <script defer src="js/myshop.js"></script>
 </head>
 <body>
+<header>
+  <div class="utility">
+    <a href="#home">MyShop.com</a> | <a href="#home">Home</a>
+    <form id="search"><label for="query">Search MyShop:</label>
+      <input type="search" id="query" name="query"><button>Go</button>
+    </form>
+    <a href="#help">Help</a> | <span id="account"></span>
+  </div>
+  <div class="banner">
+    <a class="brand" href="#home">
+      <span class="crew" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>MyShop<small>a place for fits</small></span>
+    </a>
+  </div>
+  <nav><a href="#home">Home</a><a href="#catalog">Browse</a><a href="#top8">Top 8</a><a href="#blogs">Style Blogs</a><a href="#all-products">Catalogues</a><a id="bag" href="#cart">Cart</a></nav>
+</header>
+<div id="notice" role="status"></div>
+<main id="app">Loading MyShop…</main>
+<dialog id="detail"><form method="dialog"><button>Close</button></form><div></div></dialog>
 
-    <header id="header-user"></header>
+<script type="text/x-mustache" id="auth">
+  <form class="login" id="signin">
+    <strong>{{#signup}}Sign Up{{/signup}}{{^signup}}Member Login{{/signup}}</strong>
+    <label>Username: <input name="username" required autocomplete="username" value="{{username}}"></label>
+    <label>Password: <input type="password" name="password" required autocomplete="{{passwordType}}"></label>
+    {{#signup}}<label>Confirm: <input type="password" name="confirmPassword" required autocomplete="new-password"></label>
+    <div><button class="orange">SIGN UP!</button> <a href="#login">Member Login</a></div>{{/signup}}
+    {{^signup}}<label><input type="checkbox" name="remember" {{#username}}checked{{/username}}> Remember my username</label>
+    <div><button>LOG IN</button> <a class="orange" href="#signup">SIGN UP!</a></div>
+    <a href="#help">Forgot your password?</a>{{/signup}}
+  </form>
+</script>
+<script type="text/x-mustache" id="topEight">
+  <section class="featured eight">
+    <h2>MyShop's Top 8 <a href="#blogs">Style Blogs &raquo;</a></h2>
+    <div class="friends">
+      {{#friends}}<div><a href="{{href}}">{{name}}<img src="{{image}}" alt=""></a>
+      {{#title}}<a class="latest" href="#post/{{id}}">{{title}}</a>{{/title}}</div>{{/friends}}
+    </div>
+  </section>
+</script>
+<script type="text/x-mustache" id="home">
+  <div class="columns">
+    <div>
+      <section class="featured"><h2>Cool New Outfits</h2>
+        <div class="friends spotlight">{{#spotlight}}<a href="{{postLink}}" title="{{title}}">{{name}}<img src="{{image}}" alt=""></a>{{/spotlight}}</div>
+      </section>
+      <section class="panel"><h2>MyShop Shopper Catalogues</h2>
+        <div class="pair">{{#featured}}<div><a href="#look/{{id}}">{{title}}</a><br>{{name}} · {{summary}}</div>{{/featured}}</div>
+      </section>
+      <section><h2>MyShop Member Blogs<a href="#help">[what's this?]</a></h2>
+        <div class="blogs">{{#bloggers}}<div>{{time}} - <a href="{{postLink}}">{{name}}</a></div>{{/bloggers}}</div>
+      </section>
+      <section class="music">
+        <h2>MyShop Music<a href="#home">[more music]</a></h2>
+        {{#artist}}
+        <div class="music-feature">
+          <a href="#home"><span class="artist-photo{{#square}} square{{/square}}" style="background-position:{{position}}"></span>{{name}}</a>
+          <div><a href="#home">{{name}}</a><br>{{genre}}<br>{{town}}
+            <p>{{bio}}</p>
+            <a href="#home">&raquo; More Featured Artists</a>
+          </div>
+        </div>
+        {{/artist}}
+      </section>
+    </div>
+    <aside>{{{member}}}<section class="featured"><h2>Browse the Catalog</h2>
+      <div class="links"><a href="#all-products">Shop All</a>{{#categories}}<a href="#catalog?cat={{categoryId}}">{{name}}</a>{{/categories}}</div></section>
+    </aside>
+  </div>
+  <footer>{{#shortcuts}}<div><strong>{{label}}</strong>{{copy}}<a href="#{{target}}"><span aria-hidden="true">»</span>{{action}}</a></div>{{/shortcuts}}</footer>
 
-    <section id="errors">
-    </section>
+</script>
+<script type="text/x-mustache" id="styleBlogs">
+  <section class="journal">
+    <h2>MyShop Style Blogs <a href="{{#single}}#blogs{{/single}}{{^single}}#home{{/single}}">{{#single}}All entries{{/single}}{{^single}}Home{{/single}}</a></h2>
+    {{#posts}}
+    <article>
+      <a class="author" href="{{href}}"><img src="{{image}}" alt="">{{name}}</a>
+      <div><small>{{date}} &middot; {{time}}</small>
+        <h3><a href="{{postLink}}">{{title}}</a></h3>
+        <p>{{post}}</p>
+        <a href="#look/{{id}}">Shop this outfit &raquo;</a>
+      </div>
+    </article>
+    {{/posts}}
+  </section>
+</script>
+<script type="text/x-mustache" id="filters">
+  <form id="filter">
+    <label>Search <input name="q" value="{{q}}"></label>
+    <label>Category <select name="cat"><option value="">All</option>{{#categories}}<option value="{{categoryId}}">{{name}}</option>{{/categories}}</select></label>
+    <label>Color <select name="color"><option value="">All</option>{{#colors}}<option>{{.}}</option>{{/colors}}</select></label>
+    <label>Min $ <input type="number" min="0" step=".01" name="min" value="{{min}}"></label>
+    <label>Max $ <input type="number" min="0" step=".01" name="max" value="{{max}}"></label>
+    <button>Apply</button><a href="#catalog">Reset</a>
+  </form>
+</script>
+<script type="text/x-mustache" id="product">
+  <article>
+    <button class="photo" data-photo="{{productId}}" aria-label="View {{name}}"><img loading="lazy" src="{{image}}" alt="{{name}}"></button>
+    <div><strong>{{name}}</strong><br>{{price}}{{#color}} · {{color}}{{/color}}</div>
+    {{#inCart}}<label>Quantity <input type="number" min="1" value="{{quantity}}" data-quantity="{{productId}}"></label><b>{{line}}</b>{{/inCart}}
+    {{^inCart}}{{#available}}{{#signed}}<button data-add="{{productId}}">Add to Cart</button>{{/signed}}{{^signed}}<a href="#login">Log in to add</a>{{/signed}}{{/available}}{{^available}}Sold out{{/available}}{{/inCart}}
+  </article>
+</script>
+<script type="text/x-mustache" id="friendPage">
+  {{#david}}<div class="crank" role="img" aria-label="Soulja Boy Tell Em — Crank That"></div>{{/david}}
+  {{#dojo}}
+  <div class="dojo-banner">
+    <strong>Ninjava's Dojo</strong>
+    <span lang="ja">忍者道場</span>
+  </div>
+  {{/dojo}}
+  <article class="profile {{id}}">
+    <aside>
+      <h1>{{name}}</h1>
+      <section class="intro">
+        <a href="{{image}}"><img src="{{image}}" alt="{{name}}">View more pics</a>
+        <div>"{{vibe}}"<br><br>{{#classic}}Male<br>29 years old<br><br>Santa Monica,<br>CALIFORNIA<br>United States<br><br>Last Login:<br>05/10/2005{{/classic}}{{^classic}}{{extra}}<br><br>{{note}}{{/classic}}</div>
+      </section>
+      {{#classic}}<p>{{note}}</p>{{/classic}}
+      <section><h2>Contacting {{name}}</h2>
+        <div class="contacts"><a href="#blogs">✉ Member Blogs</a><a href="#top8">☺ View Friends</a>
+        <a href="#look/{{id}}">♥ Shop Outfit</a><a href="#all-products">★ Catalogues</a></div>
+      </section>
+      <section><h2>{{name}}'s Interests</h2>
+        <dl><dt>General</dt><dd>{{about}}</dd><dt>Music</dt><dd>{{music}}</dd><dt>{{label}}</dt><dd>{{hobby}}</dd>{{#tv}}<dt>TV</dt><dd>{{tv}}</dd>{{/tv}}</dl>
+      </section>
+      {{#punk}}
+      <section class="flyer">
+        <small>ONE NIGHT ONLY &nbsp; / &nbsp; ALL AGES</small>
+        <strong>LATE FEE</strong>
+        <b>GREEN DAY COVER NIGHT</b>
+        <p>Saturday &bull; 7 pm &bull; our garage</p>
+        <small>ADMISSION: ONE 9V BATTERY</small>
+      </section>
+      {{/punk}}
+      {{#faith}}
+      <section class="mixtape">
+        <h2>My Christian Rock Mix &hearts;</h2>
+        <ol>
+          <li>Skillet &mdash; Comatose</li>
+          <li>Flyleaf &mdash; All Around Me</li>
+          <li>Switchfoot &mdash; Dare You to Move</li>
+          <li>Relient K &mdash; Be My Escape</li>
+        </ol>
+        <p>&dagger; 1 Corinthians 13:13 &dagger;</p>
+      </section>
+      {{/faith}}
+      {{#cinema}}
+      <section class="movie-note"><b>friday night watch list ♡</b>
+        <p>☑ Adventure Time while we make popcorn</p>
+        <p>☑ Flapjack + a candy run</p>
+        <p>☐ pick a movie before the ice cream melts!!</p>
+        <small>p.s. NO Dexter spoilers in my comments</small>
+      </section>
+      {{/cinema}}
+      {{#backstage}}
+      <section class="stubs"><b>FROM THE SHOEBOX</b>
+        <p>THE USED <small>★ FLOOR</small></p>
+        <p>SUICIDE SILENCE <small>★ PIT</small></p>
+        <p>FALL OUT BOY <small>★ GA</small></p>
+      </section>
+      {{/backstage}}
+    </aside>
+    <div>
+      {{#backstage}}
+      <div class="pit"><strong>☠ FRONT ROW OR BUST</strong><span>ALL AGES<br>ADMIT ONE</span></div>
+      {{/backstage}}
+      {{#cinema}}
+      <div class="marquee">★ Kimiko's Midnight Matinee ★</div>
+      {{/cinema}}
+      {{^david}}<div class="network">{{name}} is in your extended network</div>{{/david}}
+      {{#david}}<div class="tellem">★ DAVID_TELLEM ★ <small>OFFICIAL DANCE CREW PAGE // 2007</small></div>{{/david}}
+      <section class="entry"><b>{{name}}'s Latest Blog Entry</b> [<a href="#blogs">View All Blog Entries</a>]
+        <p><a href="{{postLink}}">{{title}} »</a></p>{{post}}
+        <a href="#look/{{id}}">{{{photos}}}Shop this outfit »</a>
+      </section>
+      <section><h2>{{name}}'s Blurbs</h2>
+        <p><b>About me:</b><br>{{bio}}</p>
+        <p>{{second}}</p>
+        <p><b>Who I'd like to meet:</b><br>{{meet}}</p>
+      </section>
+      <section><h2>{{name}}'s Friend Space</h2><p><b>{{name}}'s Top 8</b></p>
+        <div class="friends">{{#friends}}<a href="{{href}}">{{name}}<img src="{{image}}" alt=""></a>{{/friends}}</div>
+      </section>
+      <section class="guestbook">
+        <h2>Friend Comments ({{comments.length}})</h2>
+        {{#comments}}
+        <div class="comment">
+          <a href="{{href}}">{{name}}<img src="{{image}}" alt=""></a>
+          <div><b>{{date}}</b><p>{{message}}</p></div>
+        </div>
+        {{/comments}}
+      </section>
+    </div>
+  </article>
+</script>
+<script type="text/x-mustache" id="perla">
+  <div class="scene">
+    <div>
+      <section>
+        <h1>xXPeRlA dEsTrUcTiOnxX</h1>
+        <a href="images/perla.png" target="_blank" rel="noopener"><img class="portrait" src="images/perla.png" alt="Perla in her MySpace era"></a>
+        <div class="bio">
+          <strong>&lt;3 Perla Rawrz</strong>
+          <p>14 / Female</p>
+          <p>xXSin CityXx, Nevada</p>
+          <p>Last Login: <time datetime="2007-06-07">06/07/2007</time></p>
+        </div>
+        <p>MyShop admin · <a href="images/perla.png" target="_blank" rel="noopener">View full pic</a></p>
+      </section>
+      <section>
+        <h2>Perla’s Interests</h2>
+        <dl>
+          <dt>General</dt><dd>Striped gloves, side bangs, blurry show pics &amp; staying up way too late fixing my layout.</dd>
+          <dt>Music</dt><dd>Emo, pop punk, post-hardcore</dd>
+          <dt>Style</dt><dd>Band tees, black denim, studded belts and way too many bracelets.</dd>
+        </dl>
+      </section>
+    </div>
+    <div>
+      <section class="blurb">
+        <h2>About Me</h2>
+        <p>hiii, i’m Perla. yes i can see through my bangs. no i’m not going to cut them. :]</p>
+        <p>i used to spend all night changing my page colors. now i write code for my own little clothing store. some things never change &lt;3</p>
+        <h3>Who I’d like to meet</h3>
+        <p>anyone who’ll save me a spot at the barricade and hold my hoodie in the pit.</p>
+        <b>RAWR!! xoxo, Perla</b>
+      </section>
 
-    <section id="login"></section>
-
-    <main id="main">
-    </main>
-
-    <footer></footer>
-
-
+      <section>
+        <h2>Perla’s Top 8</h2>
+        <div class="scene-friends">
+          {{#friends}}<a href="{{href}}">{{name}}<img src="{{image}}" alt=""></a>{{/friends}}
+        </div>
+        <p><a href="#blogs">» View all member blogs</a></p>
+      </section>
+    </div>
+    <div>
+      <section class="bands">
+        <h2>♫ Perla’s Music</h2>
+        My Chemical Romance<br>Fall Out Boy<br>Paramore<br>Panic! At The Disco<br>Saosin<br>Alesana<br>Metro Station
+      </section>
+      <section><h2>Perla’s Latest Blog</h2>
+        <a href="#look/ninjava">Midnight Java ♥</a>
+        <p>all black, combat boots &amp; caffeine. Ninjava gets it.</p>
+      </section>
+      <section class="wall">
+        <h2>Friend Comments ({{comments.length}})</h2>
+        {{#comments}}
+        <div class="comment">
+          <a href="{{href}}"><img src="{{image}}" alt="">{{name}}</a>
+          <div><time datetime="{{iso}}">{{date}}</time><p>{{message}}</p></div>
+        </div>
+        {{/comments}}
+      </section>
+    </div>
+  </div>
+</script>
 </body>
 </html>
