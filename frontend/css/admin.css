@@ -1,0 +1,30 @@
+.right { margin-left:auto }
+.banner strong { font:bold 16px Verdana }
+#manager section { border:1px solid #6698cb; margin-bottom:18px }
+#manager h2 { align-items:center; min-height:28px }
+#products h2 { background:#ffcd96 }
+.toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:8px }
+.scroll { overflow:auto }
+#products .scroll { max-height:48vh }
+table { width:100%; border-spacing:1px; font:inherit; text-align:left }
+th,td { padding:5px; overflow-wrap:anywhere }
+th { position:sticky; top:0; background:#d6e6f9; color:#103886; white-space:nowrap }
+tr:nth-child(even) { background:#f0f5ff }
+tbody tr:hover { background:#fff1da }
+td:last-child { white-space:nowrap; width:1% }
+td button { padding:3px 7px; margin:1px }
+.danger,#error,#notice.failed { color:#a0170c }
+#notice:not(:empty) { padding:8px; background:#eef4ff }
+#editor { padding:0; color:#172449 }
+fieldset { border:none; margin:0; padding:0; min-width:0 }
+#fields,#question,#error:not(:empty) { margin:12px }
+#fields label { display:grid; grid-template-columns:125px 1fr; margin:7px 0; align-items:center }
+#fields input,textarea { width:100%; min-width:0; box-sizing:border-box }
+#fields input[type=checkbox] { justify-self:start; width:auto }
+#editor .toolbar { justify-content:flex-end; background:#eef4ff }
+#question { overflow-wrap:anywhere }
+@media(max-width:520px) {
+  .banner strong { font-size:12px }
+  #fields label { grid-template-columns:1fr }
+  #find { width:140px }
+}

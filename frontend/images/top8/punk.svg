@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="640" viewBox="0 0 220 640">
+<defs><filter id="print"><feTurbulence baseFrequency=".12" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="4"/></filter></defs>
+<g filter="url(#print)">
+<path fill="white" d="M0 8L201 62 178 87 218 120 161 138 179 161 0 117Z"/>
+<g transform="rotate(-14 110 100)">
+<path fill="#bf0018" stroke="#090909" stroke-width="7" d="M111 180Q-8 76 60 38Q92 25 111 60Q151 4 183 58Q205 98 111 180Z"/>
+<path stroke="black" stroke-width="8" fill="none" d="M112 58L98 85 129 99 105 119 114 164"/>
+<path stroke="white" stroke-width="5" d="M86 60L129 83M88 94L142 108M91 127L134 137"/>
+</g>
+<text transform="translate(72 202) rotate(90)" font-family="Impact, Arial Black, sans-serif" font-size="88" font-weight="900" textLength="418" lengthAdjust="spacingAndGlyphs" fill="#be0018">GREEN<tspan fill="white"> DAY</tspan></text>
+</g></svg>

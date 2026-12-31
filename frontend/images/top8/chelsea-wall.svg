@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="520" viewBox="0 0 420 520">
+<defs>
+ <filter id="grit"><feTurbulence baseFrequency=".18" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+ <g id="skull" fill="#080204">
+  <path d="M-76 92L77 7M-77 7L76 92" stroke="#080204" stroke-width="13" stroke-linecap="round"/>
+  <path d="M-55 0C-86-107 86-107 55 0Q54 23 30 25L24 49H-24L-30 25Q-54 23-55 0"/>
+  <g fill="#800711"><ellipse cx="-26" cy="-10" rx="19" ry="21"/><ellipse cx="26" cy="-10" rx="19" ry="21"/><path d="M0 5L-8 19H8Z M-13 38v15h5V38z M8 38v15h5V38z"/></g>
+ </g>
+</defs>
+<rect width="420" height="520" fill="#350006"/>
+<path fill="#73000c" d="M0 63L420 420V500L0 120ZM0 420L420 63V120L0 500Z"/>
+<g fill="none" stroke="#b00a17" opacity=".6"><circle cx="210" cy="260" r="187"/><circle cx="210" cy="260" r="181"/><path stroke-width="4" d="M210 80L317 404 39 205H381L103 404Z"/></g>
+<use href="#skull" transform="translate(115 108) rotate(-21)"/><use href="#skull" transform="translate(309 366) rotate(17) scale(1.2)"/>
+<rect width="420" height="520" filter="url(#grit)" opacity=".26"/>
+</svg>
