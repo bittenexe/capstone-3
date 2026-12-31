@@ -4,7 +4,7 @@
 
 <h1><img src="assets/heart-spinning.gif" width="32"> MyShop <img src="assets/heart-spinning.gif" width="32"><br><sub>a place for fits</sub></h1>
 
-*It's 2007. Your AIM away message is up, your Top 8 is looking good, and your outfit is so fetch.*
+*It's 2005. Your AIM away message is up, your Top 8 is looking good, and your outfit is so fetch.*
 
 Welcome to MyShop! A MySpace-inspired clothing store where you can discover outfits through member profiles, Style Blogs, and a little bit of Top 8 drama. This is my third capstone for Year Up United's Application Development program.
 
