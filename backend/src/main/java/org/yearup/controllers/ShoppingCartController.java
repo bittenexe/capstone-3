@@ -76,6 +76,7 @@ public class ShoppingCartController {
         } else {
             return ResponseEntity.status(200).body(updatedCart); // returns the quantity through the service and returns the updated shopping cart with 200 OK
         }
+
     }
 
     @DeleteMapping
