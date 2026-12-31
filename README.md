@@ -4,7 +4,7 @@
 
 <h1><img src="assets/heart-spinning.gif" width="32"> MyShop <img src="assets/heart-spinning.gif" width="32"><br><sub>a place for fits</sub></h1>
 
-*It's 2005. Your AIM away message is up, your Top 8 is looking good, and your outfit is so fetch.*
+*It's 2007. Your AIM away message is up, your Top 8 is looking good, and your outfit is so fetch.*
 
 Welcome to MyShop! A MySpace-inspired clothing store where you can discover outfits through member profiles, Style Blogs, and a little bit of Top 8 drama. This is my third capstone for Year Up United's Application Development program.
 
@@ -59,3 +59,64 @@ public ShoppingCart getByUserId(int userId) {
     }
     return shoppingCart;
 }
+```
+
+<div align="center">
+
+The bulk lookup uses `findAllById()` to reduce database calls. The HashMap pairs each product ID (key) with its Product object (value), so I can match cart items to products without repeatedly searching the entire list. Pretty rad!
+
+<h2><img src="assets/heart-spinning.gif" width="24"> Tech Stack <img src="assets/heart-spinning.gif" width="24"></h2>
+
+Java 17 · Spring Boot · Spring Data JPA · Spring Security · MySQL
+
+HTML · CSS · JavaScript · Maven · Insomnia
+
+<h2><img src="assets/heart-spinning.gif" width="24"> What's Under the Hood? <img src="assets/heart-spinning.gif" width="24"></h2>
+
+</div>
+
+```text
+capstone-3/
+├── assets/          # README visuals
+├── backend/         # REST API
+│   ├── database/    # SQL schema & data
+│   ├── src/         # Java application
+│   ├── openapi.yaml
+│   └── pom.xml
+├── frontend/        # MyShop storefront
+│   ├── css/
+│   ├── images/
+│   ├── js/
+│   ├── src/
+│   ├── templates/
+│   ├── index.html
+│   └── pom.xml
+├── insomnia/        # API tests
+└── README.md
+```
+
+<div align="center">
+
+<h2><img src="assets/heart-spinning.gif" width="24"> Wanna Log On? <img src="assets/heart-spinning.gif" width="24"></h2>
+
+**1.** Open the Spring Boot project in IntelliJ.  
+**2.** Run `backend/database/create_database_clothingstore.sql` on a fresh local MySQL database.  
+**3.** Set `DB_USERNAME` and `DB_PASSWORD`, and `DB_NAME` if different from `clothingstore`.  
+**4.** Run `ECommerceApplication.java`.  
+**5.** Serve `frontend/index.html` locally with its API URL set to `http://localhost:8080`.
+
+My previous full Phase 0–3 Insomnia test run: **106/106 assertions passed!**
+
+<h2><img src="assets/heart-spinning.gif" width="24"> Coming Soon... <img src="assets/heart-spinning.gif" width="24"></h2>
+
+**Phase 4 — User Profiles:** Allow members to view and update their own account profiles.
+
+**Phase 5 — Checkout & Orders:** Turn shopping carts into completed orders and persist order details in the database.
+
+*Stay tuned. :P*
+
+---
+
+*BRB, editing my profile. &lt;3*
+
+</div>
